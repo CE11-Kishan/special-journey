@@ -1,7 +1,10 @@
 import dayjs from "dayjs";
 import { navIcons, navLinks } from "@/src/constants/index";
+import useWindowStore, { WindowKey } from "../store/window";
 
 export default function Navbar() {
+    const { openWindow } = useWindowStore();
+
     return (
         <nav>
             <div>
@@ -9,8 +12,8 @@ export default function Navbar() {
                 <p className="font-bold">Kishan's Portfolio</p>
 
                 <ul>
-                    {navLinks.map(({ name, id }) => (
-                        <li key={id}>
+                    {navLinks.map(({ name, id, type }) => (
+                        <li key={id} onClick={() => openWindow(type as WindowKey)}>
                             <p>
                                 {name}
                             </p>
