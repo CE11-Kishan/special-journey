@@ -102,15 +102,26 @@ body {
     @apply flex gap-2;
 
     .close {
-      @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer;
+      @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer relative flex items-center justify-center;
     }
 
     .minimize {
-      @apply size-3.5 rounded-full bg-[#ffc030];
+      @apply size-3.5 rounded-full bg-[#ffc030] cursor-pointer relative flex items-center justify-center;
     }
 
     .maximize {
-      @apply size-3.5 rounded-full bg-[#2acb42];
+      @apply size-3.5 rounded-full bg-[#2acb42] cursor-pointer relative flex items-center justify-center;
+    }
+
+    .control-icon {
+      @apply opacity-0 transition-opacity duration-150;
+      color: black;
+    }
+
+    .close:hover .control-icon,
+    .minimize:hover .control-icon,
+    .maximize:hover .control-icon {
+      @apply opacity-100;
     }
   }
 
