@@ -4,7 +4,7 @@ import { Draggable } from "gsap/Draggable";
 gsap.registerPlugin(Draggable);
 
 import { Welcome , Navbar, Dock } from "@/src/components";
-import { Finder, Image, Resume, Safari, Terminal, Text } from "@/src/windows";
+import { Contact, Finder, Image, Resume, Safari, Terminal, Text } from "@/src/windows";
 
 export default function Home() {
   return (
@@ -19,6 +19,7 @@ export default function Home() {
       <Finder />
       <Text />
       <Image />
+      <Contact />
     </main>
   );
 }
