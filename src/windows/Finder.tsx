@@ -49,7 +49,7 @@ const Finder = () => {
             window.open(item.href, "_blank");
         }
 
-        // openWindow(`${item.fileType}${item.kind}`, item)
+        openWindow(`${item.fileType}${item.kind}` as any, item)
     }
 
     return (
