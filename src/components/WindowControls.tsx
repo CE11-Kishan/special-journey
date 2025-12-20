@@ -1,10 +1,10 @@
 import useWindowStore, { WindowKey } from "../store/window";
 
-interface WindowControllsProps {
+interface WindowControlsProps {
     target: WindowKey;
 }
 
-export default function WindowControlls({ target }: WindowControllsProps) {
+export default function WindowControls({ target }: WindowControlsProps) {
     const { closeWindow } = useWindowStore();
 
     return (

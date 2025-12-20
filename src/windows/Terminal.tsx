@@ -1,13 +1,13 @@
 import { Check, Flag, Wind } from "lucide-react";
 import { techStack } from "../constants";
 import WindowWrapper from "../hoc/WindowWrapper";
-import { WindowControlls } from "../components";
+import { WindowControls } from "../components";
 
 const Terminal = () => {
     return (
         <>
             <div id="window-header">
-                <WindowControlls target="terminal" />
+                <WindowControls target="terminal" />
                 <h2>Tech Stack</h2>
             </div>
 
