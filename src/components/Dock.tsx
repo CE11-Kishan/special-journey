@@ -3,8 +3,15 @@ import { dockApps } from "../constants";
 import { Tooltip } from 'react-tooltip';
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import useWindowStore from "../store/window";
+
+interface ToggleApp {
+    id: string;
+    canOpen: boolean;
+}
 
 export default function Dock() {
+    const { openWindow, closeWindow, windows } = useWindowStore();
     const dockRef = useRef<HTMLDivElement>(null);
 
     useGSAP(() => {
@@ -46,7 +53,7 @@ export default function Dock() {
                     ease: "power1.out"
                 });
             });
-        
+
         dock.addEventListener('mousemove', handleMouseMove);
         dock.addEventListener('mouseleave', resetIcons);
 
@@ -56,9 +63,20 @@ export default function Dock() {
         }
     }, []);
 
-    const toggleApp = ({ id, canOpen }: { id: string; canOpen: boolean }) => {
+    const toggleApp = (app: ToggleApp) => {
+        const { id, canOpen } = app;
         if (!canOpen) return;
-        // TODO: Implement app toggle logic here
+
+        const window = windows[id as keyof typeof windows];
+        if (!window) return;
+        
+        if (window.isOpen) {
+            closeWindow(id as keyof typeof windows);
+        } else {
+            openWindow(id as keyof typeof windows);
+        }
+
+        console.log(windows);
     };
 
     return (
