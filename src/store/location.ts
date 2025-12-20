@@ -4,7 +4,7 @@ import { locations } from "../constants";
 
 const DEFAULT_LOCATION = locations.work;
 
-interface Location {
+export interface Location {
     id: number;
     type: string;
     name: string;
