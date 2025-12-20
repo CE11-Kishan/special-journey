@@ -352,9 +352,16 @@ body {
 
   #txtfile {
     @apply w-md absolute top-36 right-32 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 2rem);
 
     h2 {
       @apply font-bold text-sm text-center w-full;
+    }
+
+    .content-area {
+      @apply overflow-y-auto;
+      max-height: calc(100vh - 120px);
     }
   }
 
