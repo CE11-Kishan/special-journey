@@ -3,12 +3,12 @@ import { dockApps } from "../constants";
 import { Tooltip } from 'react-tooltip';
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import useWindowStore from "../store/window";
+import useWindowStore, { WindowKey } from "../store/window";
 
 interface ToggleApp {
-    id: string;
+    id: WindowKey;
     canOpen: boolean;
-}
+}       
 
 export default function Dock() {
     const { openWindow, closeWindow, windows } = useWindowStore();
@@ -67,13 +67,13 @@ export default function Dock() {
         const { id, canOpen } = app;
         if (!canOpen) return;
 
-        const window = windows[id as keyof typeof windows];
+        const window = windows[id];
         if (!window) return;
         
         if (window.isOpen) {
-            closeWindow(id as keyof typeof windows);
+            closeWindow(id);
         } else {
-            openWindow(id as keyof typeof windows);
+            openWindow(id);
         }
 
         console.log(windows);
@@ -83,7 +83,7 @@ export default function Dock() {
         <section id="dock">
             <div ref={dockRef} className="dock-container">
                 {
-                    dockApps.map(({ id, name, icon, canOpen }) => (
+                    dockApps.map(({ id, name, icon, canOpen } : any) => (
                         <div key={id} className="relative flex justify-center">
                             <button
                                 type="button"
