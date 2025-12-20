@@ -8,6 +8,7 @@ export interface WindowState {
     isOpen: boolean;
     zIndex: number;
     data: any;
+    isMaximized: boolean;
 }
 
 export type WindowsMap = Record<WindowKey, WindowState>;
@@ -19,6 +20,7 @@ interface WindowStore {
     openWindow: (windowKey: WindowKey, data?: any) => void;
     closeWindow: (windowKey: WindowKey) => void;
     focusWindow: (windowKey: WindowKey) => void;
+    toggleMaximize: (windowKey: WindowKey) => void;
 }
 
 
@@ -44,11 +46,21 @@ const useWindowStore = create<WindowStore>()(
                 window.isOpen = false;
                 window.zIndex = INITIAL_Z_INDEX;
                 window.data = null;
+                window.isMaximized = false;
             }),
             
         focusWindow: (windowKey) =>
             set((state) => {
                 const window = state.windows[windowKey];
+                window.zIndex = state.nextZIndex;
+                state.nextZIndex += 1;
+            }),
+
+        toggleMaximize: (windowKey) =>
+            set((state) => {
+                const window = state.windows[windowKey];
+                if(!window) return;
+                window.isMaximized = !window.isMaximized;
                 window.zIndex = state.nextZIndex;
                 state.nextZIndex += 1;
             }),

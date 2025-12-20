@@ -7,7 +7,7 @@ interface WindowControlsProps {
 }
 
 export default function WindowControls({ target }: WindowControlsProps) {
-    const { closeWindow } = useWindowStore();
+    const { closeWindow, toggleMaximize } = useWindowStore();
 
     const handleClose = () => {
         const windowElement = document.querySelector(`[data-window-key="${target}"]`) as HTMLElement;
@@ -70,7 +70,7 @@ export default function WindowControls({ target }: WindowControlsProps) {
                 <Minus className="control-icon" size={10} />
             </div>
             <div className="maximize"
-            // onClick={closeWindow}
+                onClick={() => toggleMaximize(target)}
             >
                 <Maximize2 className="control-icon" size={10} />
             </div>
