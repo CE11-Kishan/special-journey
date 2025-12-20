@@ -69,7 +69,6 @@ const Finder = () => {
                     {activeLocation.children?.map((item) => (
                         <li
                             key={item.id}
-                            className={item.position}
                             onClick={() => openItem(item)}
                         >
                             <img

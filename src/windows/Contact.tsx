@@ -17,8 +17,15 @@ const Contact = () => {
                     className="w-20 rounded-full"
                 />
                 <h3>Let's connect!</h3>
-                <p>Got a idea ? or want to work together?</p>
-                <p>SDE.KISHAN@GMAIL.COM</p>
+                <p>Got an idea or want to work together?</p>
+                <div className="space-y-2">
+                    <p className="font-semibold">📧 Email:</p>
+                    <p>sde.kishan@gmail.com</p>
+                    <p className="font-semibold">📱 Phone:</p>
+                    <p>+91 84549 93967</p>
+                    <p className="font-semibold">📍 Location:</p>
+                    <p>Mumbai, India</p>
+                </div>
 
                 <ul>
                     {

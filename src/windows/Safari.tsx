@@ -39,7 +39,7 @@ const Safari = () => {
 
             <div className="blog">
                 <h2>
-                    My Journey into Development: From Novice to Pro
+                    Articles & Projects: Building AI-Powered Solutions
                 </h2>
 
                 <div className="space-y-8">

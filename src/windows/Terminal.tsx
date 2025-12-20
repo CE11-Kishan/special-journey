@@ -41,7 +41,7 @@ const Terminal = () => {
                 <div className="footnote">
                     <p>
                         <Check className="check" size={20} />
-                        5 of 5 stacks loaded successfully. (100%)
+                        6 of 6 stacks loaded successfully. (100%)
                     </p>
 
                     <p className="text-black">

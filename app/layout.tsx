@@ -20,7 +20,7 @@ export const georama = Georama({
 
 export const metadata: Metadata = {
   title: "Kishan's Portfolio",
-  description: "Kishan Journey",
+  description: "Software Engineer | Full-Stack Developer | AI & LLM Specialist | Building scalable systems with Angular, React, Next.js, Python, and .NET",
 };
 
 export default function RootLayout({
