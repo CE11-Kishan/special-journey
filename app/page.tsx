@@ -5,9 +5,9 @@ import { Draggable } from "gsap/dist/Draggable";
 gsap.registerPlugin(Draggable);
 
 import { Welcome, Navbar, Dock, Home } from "@/src/components";
-import { Contact, Finder, Image, Resume, Safari, Terminal, Text } from "@/src/windows";
+import { Contact, Finder, Image, Photos, Resume, Safari, Terminal, Text } from "@/src/windows";
 
-export default function HomePage() {
+export default function App() {
   return (
     <main>
       <Navbar />
@@ -21,6 +21,8 @@ export default function HomePage() {
       <Text />
       <Image />
       <Contact />
+      <Photos />
+      
       <Home />
     </main>
   );
